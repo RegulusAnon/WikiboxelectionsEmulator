@@ -2,9 +2,24 @@
 
 **English** · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
+**▶ Open the emulator:** [https://regulusanon.github.io/WikiboxelectionsEmulator/en/](https://regulusanon.github.io/WikiboxelectionsEmulator/en/) — runs in your browser, nothing to install.
+
 A visual editor for **Wikipedia-style election infoboxes** (Vector 2022, classic Vector, MonoBook and dark mode). It runs 100% client-side: plain HTML + CSS + JavaScript, with no backend, no external dependencies and no build step.
 
 Powered by Pantheon Team
+
+## Live emulator (GitHub Pages)
+
+The emulator is deployed with GitHub Pages straight from this repository (`main` branch, root folder). Every push to `main` updates the live site within a minute or two.
+
+| Language | Link |
+|---|---|
+| Automatic (browser language) | [https://regulusanon.github.io/WikiboxelectionsEmulator/](https://regulusanon.github.io/WikiboxelectionsEmulator/) |
+| Português (BR) | [https://regulusanon.github.io/WikiboxelectionsEmulator/pt/](https://regulusanon.github.io/WikiboxelectionsEmulator/pt/) |
+| English | [https://regulusanon.github.io/WikiboxelectionsEmulator/en/](https://regulusanon.github.io/WikiboxelectionsEmulator/en/) |
+| Español | [https://regulusanon.github.io/WikiboxelectionsEmulator/es/](https://regulusanon.github.io/WikiboxelectionsEmulator/es/) |
+| Français | [https://regulusanon.github.io/WikiboxelectionsEmulator/fr/](https://regulusanon.github.io/WikiboxelectionsEmulator/fr/) |
+| Русский | [https://regulusanon.github.io/WikiboxelectionsEmulator/ru/](https://regulusanon.github.io/WikiboxelectionsEmulator/ru/) |
 
 ## Features
 
