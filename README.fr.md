@@ -4,6 +4,8 @@
 
 Éditeur visuel d’**infobox électorales façon Wikipédia** (Vector 2022, Vector classique, MonoBook et mode sombre), 100 % côté client : HTML + CSS + JavaScript pur, sans serveur, sans dépendances externes et sans compilation. Il fonctionne hors ligne et se publie directement sur **GitHub Pages**.
 
+https://regulusanon.github.io/WikiboxelectionsEmulator/fr/
+
 Powered by Pantheon Team
 
 ## Fonctionnalités
