@@ -48,31 +48,6 @@ Powered by Pantheon Team
 
 Les pages de langue ne font que quelques lignes : elles définissent `window.WBE_LANG` et chargent les mêmes fichiers de `css/` et `js/`. Aucun code n’est dupliqué : une correction dans `js/` s’applique à toutes les langues.
 
-## Publier sur GitHub Pages
-
-1. Créez un dépôt sur GitHub (par exemple `wikibox-elections-emulator`).
-2. Envoyez **le contenu** de ce dossier à la racine du dépôt (`index.html` doit être à la racine) :
-   ```bash
-   cd wikibox-elections-emulator
-   git init
-   git add .
-   git commit -m "Wikibox Elections Emulator"
-   git branch -M main
-   git remote add origin https://github.com/VOTRE-UTILISATEUR/wikibox-elections-emulator.git
-   git push -u origin main
-   ```
-   Ou, sur le site : **Add file → Upload files**, puis glissez tous les fichiers et dossiers.
-3. Dans le dépôt : **Settings → Pages → Build and deployment → Source: Deploy from a branch**, choisissez `main` et le dossier `/ (root)`, puis cliquez sur **Save**.
-4. Au bout d’une ou deux minutes, le site sera en ligne à :
-   - `https://VOTRE-UTILISATEUR.github.io/wikibox-elections-emulator/` (détection automatique de la langue)
-   - `https://VOTRE-UTILISATEUR.github.io/wikibox-elections-emulator/pt/`
-   - `https://VOTRE-UTILISATEUR.github.io/wikibox-elections-emulator/en/`
-   - `https://VOTRE-UTILISATEUR.github.io/wikibox-elections-emulator/es/`
-   - `https://VOTRE-UTILISATEUR.github.io/wikibox-elections-emulator/fr/`
-   - `https://VOTRE-UTILISATEUR.github.io/wikibox-elections-emulator/ru/`
-
-Domaine personnalisé : **Settings → Pages → Custom domain**. Les sous-domaines par langue (ex. `fr.votredomaine.com`) fonctionnent aussi : publiez chaque dossier comme un site distinct, copiez `css/` et `js/` avec lui et, dans la page, remplacez `window.WBE_BASE` par `'./'` et les chemins `../` par `./`.
-
 ## Utilisation hors ligne / en local
 
 Ouvrez simplement `index.html` (ou `fr/index.html`, etc.) dans le navigateur — aucun serveur n’est nécessaire. Les scripts sont classiques (pas des modules ES), justement pour fonctionner via `file://`.
