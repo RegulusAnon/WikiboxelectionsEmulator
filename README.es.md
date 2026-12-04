@@ -48,31 +48,6 @@ Powered by Pantheon Team
 
 Las páginas de idioma tienen pocas líneas: definen `window.WBE_LANG` y cargan los mismos archivos de `css/` y `js/`. No hay código duplicado: una corrección en `js/` vale para todos los idiomas.
 
-## Publicar en GitHub Pages
-
-1. Cree un repositorio en GitHub (por ejemplo `wikibox-elections-emulator`).
-2. Suba **el contenido** de esta carpeta a la raíz del repositorio (`index.html` debe quedar en la raíz):
-   ```bash
-   cd wikibox-elections-emulator
-   git init
-   git add .
-   git commit -m "Wikibox Elections Emulator"
-   git branch -M main
-   git remote add origin https://github.com/SU-USUARIO/wikibox-elections-emulator.git
-   git push -u origin main
-   ```
-   O, desde la web: **Add file → Upload files** y arrastre todos los archivos y carpetas.
-3. En el repositorio: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, elija `main` y la carpeta `/ (root)`, y haga clic en **Save**.
-4. En uno o dos minutos el sitio estará en:
-   - `https://SU-USUARIO.github.io/wikibox-elections-emulator/` (detección automática del idioma)
-   - `https://SU-USUARIO.github.io/wikibox-elections-emulator/pt/`
-   - `https://SU-USUARIO.github.io/wikibox-elections-emulator/en/`
-   - `https://SU-USUARIO.github.io/wikibox-elections-emulator/es/`
-   - `https://SU-USUARIO.github.io/wikibox-elections-emulator/fr/`
-   - `https://SU-USUARIO.github.io/wikibox-elections-emulator/ru/`
-
-Dominio propio: en **Settings → Pages → Custom domain**. También funcionan subdominios por idioma (p. ej. `es.sudominio.com`): publique cada carpeta como un sitio aparte, copie `css/` y `js/` con ella y, en la página, cambie `window.WBE_BASE` a `'./'` y las rutas `../` por `./`.
-
 ## Uso sin conexión / local
 
 Basta con abrir `index.html` (o `es/index.html`, etc.) en el navegador; no hace falta servidor. Los scripts son clásicos (no módulos ES) precisamente para que funcionen con `file://`.
