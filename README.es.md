@@ -4,6 +4,8 @@
 
 Editor visual de **fichas electorales al estilo Wikipedia** (Vector 2022, Vector clásico, MonoBook y modo oscuro), 100 % en el navegador: HTML + CSS + JavaScript puro, sin backend, sin dependencias externas y sin compilación. Funciona sin conexión y se puede publicar directamente en **GitHub Pages**.
 
+Disponible en: https://regulusanon.github.io/WikiboxelectionsEmulator/es/
+
 Powered by Pantheon Team
 
 ## Funciones
