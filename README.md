@@ -2,7 +2,7 @@
 
 **English** · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
-A visual editor for **Wikipedia-style election infoboxes** (Vector 2022, classic Vector, MonoBook and dark mode). It runs 100% client-side: plain HTML + CSS + JavaScript, with no backend, no external dependencies and no build step. It works offline and can be published directly on **GitHub Pages**.
+A visual editor for **Wikipedia-style election infoboxes** (Vector 2022, classic Vector, MonoBook and dark mode). It runs 100% client-side: plain HTML + CSS + JavaScript, with no backend, no external dependencies and no build step.
 
 Powered by Pantheon Team
 
@@ -47,29 +47,6 @@ Powered by Pantheon Team
 ```
 
 The language pages are only a few lines long: they set `window.WBE_LANG` and load the same files from `css/` and `js/`. There is no duplicated code — a fix in `js/` applies to every language.
-
-## Publishing on GitHub Pages
-
-1. Create a repository on GitHub (for example `wikibox-elections-emulator`).
-2. Upload **the contents** of this folder to the root of the repository (`index.html` must be at the root):
-   ```bash
-   cd wikibox-elections-emulator
-   git init
-   git add .
-   git commit -m "Wikibox Elections Emulator"
-   git branch -M main
-   git remote add origin https://github.com/YOUR-USERNAME/wikibox-elections-emulator.git
-   git push -u origin main
-   ```
-   Or, on the website: **Add file → Upload files** and drag in every file and folder.
-3. In the repository: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, choose `main` and the `/ (root)` folder, then click **Save**.
-4. After a minute or two the site will be live at:
-   - `https://YOUR-USERNAME.github.io/wikibox-elections-emulator/` (automatic language detection)
-   - `https://YOUR-USERNAME.github.io/wikibox-elections-emulator/pt/`
-   - `https://YOUR-USERNAME.github.io/wikibox-elections-emulator/en/`
-   - `https://YOUR-USERNAME.github.io/wikibox-elections-emulator/es/`
-   - `https://YOUR-USERNAME.github.io/wikibox-elections-emulator/fr/`
-   - `https://YOUR-USERNAME.github.io/wikibox-elections-emulator/ru/`
 
 Custom domain: **Settings → Pages → Custom domain**. Per-language subdomains (e.g. `en.yourdomain.com`) also work: publish each folder as a separate site, copy `css/` and `js/` along with it, and in the page change `window.WBE_BASE` to `'./'` and the `../` paths to `./`.
 
