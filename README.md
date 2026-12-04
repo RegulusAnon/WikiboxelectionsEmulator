@@ -4,7 +4,7 @@
 
 A visual editor for **Wikipedia-style election infoboxes** (Vector 2022, classic Vector, MonoBook and dark mode). It runs 100% client-side: plain HTML + CSS + JavaScript, with no backend, no external dependencies and no build step.
 
-Available in: RegulusAnon/WikiboxelectionsEmulator
+Available in: RegulusAnon/WikiboxelectionsEmulator (RegulusAnon/WikiboxelectionsEmulator)
 
 Powered by Pantheon Team
 
