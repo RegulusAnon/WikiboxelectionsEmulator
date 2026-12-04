@@ -48,31 +48,6 @@ Powered by Pantheon Team
 
 Страницы языков занимают всего несколько строк: они задают `window.WBE_LANG` и загружают одни и те же файлы из `css/` и `js/`. Дублирования кода нет — исправление в `js/` действует для всех языков.
 
-## Публикация на GitHub Pages
-
-1. Создайте репозиторий на GitHub (например, `wikibox-elections-emulator`).
-2. Загрузите **содержимое** этой папки в корень репозитория (`index.html` должен лежать в корне):
-   ```bash
-   cd wikibox-elections-emulator
-   git init
-   git add .
-   git commit -m "Wikibox Elections Emulator"
-   git branch -M main
-   git remote add origin https://github.com/ВАШ-ЛОГИН/wikibox-elections-emulator.git
-   git push -u origin main
-   ```
-   Или на сайте: **Add file → Upload files** и перетащите все файлы и папки.
-3. В репозитории: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, выберите `main` и папку `/ (root)`, затем нажмите **Save**.
-4. Через минуту-другую сайт будет доступен по адресам:
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/` (автоопределение языка)
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/pt/`
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/en/`
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/es/`
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/fr/`
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/ru/`
-
-Свой домен: **Settings → Pages → Custom domain**. Поддомены для языков (например, `ru.вашдомен.com`) тоже работают: опубликуйте каждую папку как отдельный сайт, скопируйте вместе с ней `css/` и `js/`, а на странице замените `window.WBE_BASE` на `'./'` и пути `../` на `./`.
-
 ## Работа офлайн / локально
 
 Просто откройте `index.html` (или `ru/index.html` и т. д.) в браузере — сервер не нужен. Скрипты подключены как обычные (не ES-модули) именно для того, чтобы работать через `file://`.
