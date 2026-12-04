@@ -1,0 +1,102 @@
+# Wikibox Elections Emulator
+
+Editor visual de **infoboxes eleitorais no estilo Wikipédia** (Vector 2022, Vector clássico, MonoBook e modo escuro), 100% client-side: HTML + CSS + JavaScript puro, sem backend, sem dependências externas e sem build. Funciona offline e pode ser publicado diretamente no **GitHub Pages**.
+
+Powered by Pantheon Team
+
+## Recursos
+
+- **Modelos:** primeiro turno (candidatos ilimitados), segundo turno, projeção de votos/pesquisa, **primárias**, **parlamentar** (tabela de partidos por câmara), **referendo** e projeto do zero.
+- **3 formatos de infobox** (Geral → Formato da infobox), escolhidos automaticamente pelo tipo de eleição:
+  - *Candidatos* — `{{Infobox election}}` (presidencial, primárias: delegados, disputas vencidas, linhas centrais "N delegados em disputa / M necessários").
+  - *Tabela de partidos* — `{{Infobox legislative election}}`: uma ou mais câmaras, cada uma com cadeiras em disputa, maioria (automática), comparecimento e tabela Partido | Líder | Votos | % | Cadeiras | +/– (o +/– é calculado a partir das cadeiras anteriores).
+  - *Referendo* — `{{Infobox referendum}}`: pergunta, opções (Sim/Não ou mais), ícones ✔/✘, válidos/nulos/total/comparecimento e barra de resultado com marcador de 50% (ou outro limiar).
+- **Preview ao vivo** fiel ao `{{Infobox election}}`, com tabela de resultados no estilo `{{Election box}}` e moldura opcional de artigo.
+- **Controle total dos campos:** nome, datas (1 ou 2 turnos), país, bandeira, tipo, eleição anterior/seguinte, eleitores, comparecimento, brancos, nulos, abstenção, maioria, swing, cadeiras, votos eleitorais, vice, coligação, cargo anterior, campos e linhas personalizadas, "antes/depois da eleição", mapas e múltiplas imagens.
+- **Cálculos automáticos** (porcentagens, totais, comparecimento, abstenção, maioria) que podem ser substituídos manualmente.
+- **Aparência:** cores, fonte, tamanhos, alinhamento, largura, candidatos por linha, formato/proporção/borda das fotos, barra de cor do partido.
+- **Exportação:** PNG (1×–4×, fundo transparente ou branco), SVG, HTML com CSS embutido, Wikitexto (`{{Infobox election}}` e `{{Election box …}}`) e JSON.
+- **Biblioteca** de cores de partidos (BR, EUA, Reino Unido, França, Espanha, Portugal, Alemanha, Rússia, Argentina, México + paleta neutra), bandeiras embutidas e envio de partidos/bandeiras próprios (importar/exportar biblioteca).
+- **Desfazer/Refazer**, novo, abrir/salvar, autosave no navegador, arrastar-e-soltar `.json`.
+- **5 idiomas completos:** Português (BR), English, Español, Français, Русский — interface e rótulos da box. O idioma da box pode ser diferente do da interface.
+
+## Estrutura
+
+```
+/
+├── index.html          ← raiz: detecta o idioma do navegador (ou ?lang=xx)
+├── pt/index.html       ← versão em português
+├── en/index.html       ← versão em inglês
+├── es/index.html       ← versão em espanhol
+├── fr/index.html       ← versão em francês
+├── ru/index.html       ← versão em russo
+├── css/app.css         ← estilo da interface do editor
+├── js/
+│   ├── i18n.js         ← todas as traduções (interface + rótulos da box)
+│   ├── render.js       ← gera o HTML/CSS das caixas (preview e exportações)
+│   ├── state.js        ← modelo de dados, desfazer/refazer, autosave
+│   ├── templates.js    ← os modelos básicos
+│   ├── library.js      ← cores de partidos e bandeiras
+│   ├── editor.js       ← painel de edição
+│   ├── export.js       ← PNG, SVG, HTML, Wikitexto, JSON
+│   └── app.js          ← layout, barra de ferramentas, modais, atalhos
+└── .nojekyll           ← faz o GitHub Pages servir os arquivos como estão
+```
+
+As páginas de idioma têm poucas linhas: definem `window.WBE_LANG` e carregam os mesmos arquivos de `css/` e `js/`. Não há código duplicado — corrigir algo em `js/` corrige todos os idiomas.
+
+## Publicar no GitHub Pages
+
+1. Crie um repositório no GitHub (por exemplo `wikibox-elections-emulator`).
+2. Envie **o conteúdo** desta pasta para a raiz do repositório (o `index.html` deve ficar na raiz):
+   ```bash
+   cd wikibox-elections-emulator
+   git init
+   git add .
+   git commit -m "Wikibox Elections Emulator"
+   git branch -M main
+   git remote add origin https://github.com/SEU-USUARIO/wikibox-elections-emulator.git
+   git push -u origin main
+   ```
+   Ou, pelo site: **Add file → Upload files** e arraste todos os arquivos e pastas.
+3. No repositório: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, escolha `main` e a pasta `/ (root)`, e clique em **Save**.
+4. Em um ou dois minutos o site estará em:
+   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/` (detecção automática de idioma)
+   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/pt/`
+   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/en/`
+   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/es/`
+   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/fr/`
+   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/ru/`
+
+Domínio próprio: em **Settings → Pages → Custom domain**. Subdomínios por idioma (ex.: `pt.seudominio.com`) também funcionam: publique cada pasta como um site separado copiando `css/` e `js/` junto e trocando `window.WBE_BASE` para `'./'` e os caminhos `../` por `./` na página.
+
+## Usar offline / localmente
+
+Basta abrir `index.html` (ou `pt/index.html` etc.) no navegador — não é preciso servidor. Os scripts são clássicos (não módulos ES), justamente para funcionar via `file://`.
+
+## Idiomas
+
+- A seleção fica no canto superior direito; cada botão leva à pasta do idioma.
+- A raiz escolhe nesta ordem: `?lang=xx` → último idioma usado → idioma do navegador → português.
+- O projeto em edição é preservado ao trocar de idioma (autosave local).
+- Em **Geral → Idioma da box** é possível gerar a infobox/wikitexto em outro idioma, independente da interface.
+
+**Adicionar um idioma:** copie o bloco `D.en` em `js/i18n.js`, traduza, adicione o código em `WBE.LANGS`, `WBE.LANG_NAMES`, `WBE.LANG_HTML` e em `WBE.LOCALES` (`js/render.js`), e crie a pasta `xx/index.html` copiando uma das existentes com `window.WBE_LANG = 'xx'`.
+
+## Observações sobre a exportação
+
+- **PNG/SVG** são gerados com `<foreignObject>` (sem bibliotecas). Imagens externas só entram se o servidor delas permitir CORS; para garantir, use **Enviar** (a imagem vira parte do projeto). O Safari pode bloquear o PNG; nesse caso use Chrome/Firefox/Edge ou exporte SVG.
+- **Wikitexto** usa os nomes de parâmetros da Wikipédia em inglês (`nominee1`, `colour1`, `popular_vote1`, `1blank`/`1data1`, `delegate_count1`, `party1`/`leader1`/`seats1`/`last_election1`, `yes`/`no`/`electorate` …). Parlamentares exportam `{{Infobox legislative election}}` + uma wikitable de resultados por câmara; referendos exportam `{{Infobox referendum}}` + `{{Referendum}}`. Outras Wikipédias têm predefinições próprias (Info/Eleição, Ficha de elección, Infobox Élection…), então pode ser preciso adaptar os nomes; rótulos e números já saem no idioma da box. Imagens precisam estar no Wikimedia Commons: preencha o campo "Nome do arquivo no Commons" de cada imagem. A infobox da Wikipédia aceita até 9 candidatos; a tabela `{{Election box}}` inclui todos.
+- As cores de partidos embutidas são aproximações e podem ser ajustadas.
+
+## Atalhos
+
+`Ctrl+Z` desfazer · `Ctrl+Y` / `Ctrl+Shift+Z` refazer · `Ctrl+S` salvar JSON · `Ctrl+O` abrir · `Ctrl+E` exportar · `Esc` fecha janelas · `Ctrl + roda do mouse` zoom no preview.
+
+## Formatação nos campos de texto
+
+`'''negrito'''` · `''itálico''` · `[[Artigo|texto]]` (cor de link) · `<br>` ou Enter para quebrar linha.
+
+---
+
+Powered by Pantheon Team
