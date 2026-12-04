@@ -46,33 +46,6 @@ Powered by Pantheon Team
 └── .nojekyll           ← faz o GitHub Pages servir os arquivos como estão
 ```
 
-As páginas de idioma têm poucas linhas: definem `window.WBE_LANG` e carregam os mesmos arquivos de `css/` e `js/`. Não há código duplicado — corrigir algo em `js/` corrige todos os idiomas.
-
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub (por exemplo `wikibox-elections-emulator`).
-2. Envie **o conteúdo** desta pasta para a raiz do repositório (o `index.html` deve ficar na raiz):
-   ```bash
-   cd wikibox-elections-emulator
-   git init
-   git add .
-   git commit -m "Wikibox Elections Emulator"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/wikibox-elections-emulator.git
-   git push -u origin main
-   ```
-   Ou, pelo site: **Add file → Upload files** e arraste todos os arquivos e pastas.
-3. No repositório: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, escolha `main` e a pasta `/ (root)`, e clique em **Save**.
-4. Em um ou dois minutos o site estará em:
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/` (detecção automática de idioma)
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/pt/`
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/en/`
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/es/`
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/fr/`
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/ru/`
-
-Domínio próprio: em **Settings → Pages → Custom domain**. Subdomínios por idioma (ex.: `pt.seudominio.com`) também funcionam: publique cada pasta como um site separado, copie `css/` e `js/` junto e, na página, troque `window.WBE_BASE` para `'./'` e os caminhos `../` por `./`.
-
 ## Usar offline / localmente
 
 Basta abrir `index.html` (ou `pt/index.html` etc.) no navegador — não é preciso servidor. Os scripts são clássicos (não módulos ES), justamente para funcionar via `file://`.
