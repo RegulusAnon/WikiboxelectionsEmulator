@@ -2,9 +2,24 @@
 
 [English](README.md) · [Português (BR)](README.pt-BR.md) · [Español](README.es.md) · [Français](README.fr.md) · **Русский**
 
-Визуальный редактор **карточек выборов в стиле Википедии** (Vector 2022, классический Vector, MonoBook и тёмная тема). Работает полностью на стороне клиента: чистые HTML + CSS + JavaScript, без сервера, без внешних зависимостей и без сборки. Работает офлайн и публикуется прямо на **GitHub Pages**.
+**▶ Открыть эмулятор:** [https://regulusanon.github.io/WikiboxelectionsEmulator/ru/](https://regulusanon.github.io/WikiboxelectionsEmulator/ru/) — работает в браузере, ничего устанавливать не нужно.
+
+Визуальный редактор **карточек выборов в стиле Википедии** (Vector 2022, классический Vector, MonoBook и тёмная тема). Работает полностью на стороне клиента: чистые HTML + CSS + JavaScript, без сервера, без внешних зависимостей и без сборки.
 
 Powered by Pantheon Team
+
+## Эмулятор онлайн (GitHub Pages)
+
+Эмулятор развёрнут через GitHub Pages прямо из этого репозитория (ветка `main`, корневая папка). Каждый push в `main` обновляет сайт за минуту-другую.
+
+| Язык | Ссылка |
+|---|---|
+| Автоматически (язык браузера) | [https://regulusanon.github.io/WikiboxelectionsEmulator/](https://regulusanon.github.io/WikiboxelectionsEmulator/) |
+| Português (BR) | [https://regulusanon.github.io/WikiboxelectionsEmulator/pt/](https://regulusanon.github.io/WikiboxelectionsEmulator/pt/) |
+| English | [https://regulusanon.github.io/WikiboxelectionsEmulator/en/](https://regulusanon.github.io/WikiboxelectionsEmulator/en/) |
+| Español | [https://regulusanon.github.io/WikiboxelectionsEmulator/es/](https://regulusanon.github.io/WikiboxelectionsEmulator/es/) |
+| Français | [https://regulusanon.github.io/WikiboxelectionsEmulator/fr/](https://regulusanon.github.io/WikiboxelectionsEmulator/fr/) |
+| Русский | [https://regulusanon.github.io/WikiboxelectionsEmulator/ru/](https://regulusanon.github.io/WikiboxelectionsEmulator/ru/) |
 
 ## Возможности
 
@@ -47,29 +62,6 @@ Powered by Pantheon Team
 ```
 
 Страницы языков занимают всего несколько строк: они задают `window.WBE_LANG` и загружают одни и те же файлы из `css/` и `js/`. Дублирования кода нет — исправление в `js/` действует для всех языков.
-
-## Публикация на GitHub Pages
-
-1. Создайте репозиторий на GitHub (например, `wikibox-elections-emulator`).
-2. Загрузите **содержимое** этой папки в корень репозитория (`index.html` должен лежать в корне):
-   ```bash
-   cd wikibox-elections-emulator
-   git init
-   git add .
-   git commit -m "Wikibox Elections Emulator"
-   git branch -M main
-   git remote add origin https://github.com/ВАШ-ЛОГИН/wikibox-elections-emulator.git
-   git push -u origin main
-   ```
-   Или на сайте: **Add file → Upload files** и перетащите все файлы и папки.
-3. В репозитории: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, выберите `main` и папку `/ (root)`, затем нажмите **Save**.
-4. Через минуту-другую сайт будет доступен по адресам:
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/` (автоопределение языка)
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/pt/`
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/en/`
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/es/`
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/fr/`
-   - `https://ВАШ-ЛОГИН.github.io/wikibox-elections-emulator/ru/`
 
 Свой домен: **Settings → Pages → Custom domain**. Поддомены для языков (например, `ru.вашдомен.com`) тоже работают: опубликуйте каждую папку как отдельный сайт, скопируйте вместе с ней `css/` и `js/`, а на странице замените `window.WBE_BASE` на `'./'` и пути `../` на `./`.
 

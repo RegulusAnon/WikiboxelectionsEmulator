@@ -2,9 +2,24 @@
 
 [English](README.md) · **Português (BR)** · [Español](README.es.md) · [Français](README.fr.md) · [Русский](README.ru.md)
 
-Editor visual de **infoboxes eleitorais no estilo Wikipédia** (Vector 2022, Vector clássico, MonoBook e modo escuro), 100% client-side: HTML + CSS + JavaScript puro, sem backend, sem dependências externas e sem build. Funciona offline e pode ser publicado diretamente no **GitHub Pages**.
+**▶ Abrir o emulador:** [https://regulusanon.github.io/WikiboxelectionsEmulator/pt/](https://regulusanon.github.io/WikiboxelectionsEmulator/pt/) — roda no navegador, sem instalar nada.
+
+Editor visual de **infoboxes eleitorais no estilo Wikipédia** (Vector 2022, Vector clássico, MonoBook e modo escuro), 100% client-side: HTML + CSS + JavaScript puro, sem backend, sem dependências externas e sem build.
 
 Powered by Pantheon Team
+
+## Emulador online (GitHub Pages)
+
+O emulador é publicado pelo GitHub Pages diretamente a partir deste repositório (branch `main`, pasta raiz). Cada push na `main` atualiza o site em um ou dois minutos.
+
+| Idioma | Link |
+|---|---|
+| Automático (idioma do navegador) | [https://regulusanon.github.io/WikiboxelectionsEmulator/](https://regulusanon.github.io/WikiboxelectionsEmulator/) |
+| Português (BR) | [https://regulusanon.github.io/WikiboxelectionsEmulator/pt/](https://regulusanon.github.io/WikiboxelectionsEmulator/pt/) |
+| English | [https://regulusanon.github.io/WikiboxelectionsEmulator/en/](https://regulusanon.github.io/WikiboxelectionsEmulator/en/) |
+| Español | [https://regulusanon.github.io/WikiboxelectionsEmulator/es/](https://regulusanon.github.io/WikiboxelectionsEmulator/es/) |
+| Français | [https://regulusanon.github.io/WikiboxelectionsEmulator/fr/](https://regulusanon.github.io/WikiboxelectionsEmulator/fr/) |
+| Русский | [https://regulusanon.github.io/WikiboxelectionsEmulator/ru/](https://regulusanon.github.io/WikiboxelectionsEmulator/ru/) |
 
 ## Recursos
 
@@ -47,29 +62,6 @@ Powered by Pantheon Team
 ```
 
 As páginas de idioma têm poucas linhas: definem `window.WBE_LANG` e carregam os mesmos arquivos de `css/` e `js/`. Não há código duplicado — corrigir algo em `js/` corrige todos os idiomas.
-
-## Publicar no GitHub Pages
-
-1. Crie um repositório no GitHub (por exemplo `wikibox-elections-emulator`).
-2. Envie **o conteúdo** desta pasta para a raiz do repositório (o `index.html` deve ficar na raiz):
-   ```bash
-   cd wikibox-elections-emulator
-   git init
-   git add .
-   git commit -m "Wikibox Elections Emulator"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/wikibox-elections-emulator.git
-   git push -u origin main
-   ```
-   Ou, pelo site: **Add file → Upload files** e arraste todos os arquivos e pastas.
-3. No repositório: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, escolha `main` e a pasta `/ (root)`, e clique em **Save**.
-4. Em um ou dois minutos o site estará em:
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/` (detecção automática de idioma)
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/pt/`
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/en/`
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/es/`
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/fr/`
-   - `https://SEU-USUARIO.github.io/wikibox-elections-emulator/ru/`
 
 Domínio próprio: em **Settings → Pages → Custom domain**. Subdomínios por idioma (ex.: `pt.seudominio.com`) também funcionam: publique cada pasta como um site separado, copie `css/` e `js/` junto e, na página, troque `window.WBE_BASE` para `'./'` e os caminhos `../` por `./`.
 
