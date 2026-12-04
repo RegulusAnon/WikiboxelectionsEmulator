@@ -4,6 +4,8 @@
 
 Визуальный редактор **карточек выборов в стиле Википедии** (Vector 2022, классический Vector, MonoBook и тёмная тема). Работает полностью на стороне клиента: чистые HTML + CSS + JavaScript, без сервера, без внешних зависимостей и без сборки. Работает офлайн и публикуется прямо на **GitHub Pages**.
 
+https://regulusanon.github.io/WikiboxelectionsEmulator/ru/
+
 Powered by Pantheon Team
 
 ## Возможности
